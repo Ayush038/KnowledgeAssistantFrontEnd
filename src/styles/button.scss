@@ -1,0 +1,84 @@
+.primary-btn {
+  margin-top: 0.5rem;
+  padding: 0.7rem;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+  color: #0f172a;
+
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+/* Hover: lift + glow */
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  filter: brightness(1.05);
+}
+
+/* Active: press */
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Disabled: calm, obvious */
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(0.2);
+}
+
+/* ================= SWITCH TEXT ================= */
+
+.switch-text {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--neutral-muted);
+}
+
+.switch-text span {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  cursor: pointer;
+  font-weight: 600;
+
+  transition:
+    opacity var(--transition-fast),
+    text-shadow var(--transition-fast);
+}
+
+.switch-text span:hover {
+  opacity: 0.9;
+  text-shadow: 0 0 8px rgba(125, 211, 252, 0.6);
+}

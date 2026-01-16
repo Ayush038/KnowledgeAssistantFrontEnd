@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:ital,wght@0,200..900;1,200..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Smooch+Sans:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+@import "./styles/authPage.scss";
+@import "./styles/button.scss";
+@import "./styles/form.scss";
+@import "./styles/navbar.scss";
+@import "./styles/workspace.scss";
+@import "./styles/admin.scss";
+@import "./styles/adminDocuments.scss";
+
+/* ================= THEME VARIABLES ================= */
+
+:root {
+  /* Core gradient background */
+  --bg-gradient-main: linear-gradient(
+    135deg,
+    #1a1027 0%,
+    #24133a 45%,
+    #2b1650 100%
+  );
+
+  /* Primary palette (refined for dark UI) */
+  --primary: #7dd3fc;        /* soft cyan-blue */
+  --secondary: #c084fc;      /* lavender */
+  --accent: #facc15;         /* warm accent */
+  --neutral: #e5e7eb;        /* light text */
+  --neutral-muted: #9ca3af;  /* secondary text */
+
+  /* Surfaces */
+  --base-100: rgba(255, 255, 255, 0.08);
+  --base-200: rgba(255, 255, 255, 0.12);
+
+  /* Status colors (slightly softened) */
+  --info: #60a5fa;
+  --success: #4ade80;
+  --warning: #facc15;
+  --error: #f87171;
+
+  /* Borders & shadows */
+  --border-subtle: rgba(255, 255, 255, 0.18);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  /* Animation tokens */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 0.15s var(--ease-smooth);
+  --transition-medium: 0.25s var(--ease-smooth);
+  --transition-slow: 0.4s var(--ease-smooth);
+}
+
+/* ================= GLOBAL BASE ================= */
+
+* {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+
+  box-sizing: border-box;
+}
+
+/* ================= PAGE BACKGROUND ================= */
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg-gradient-main);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--neutral);
+}
+
+/* ================= SMOOTH INTERACTIONS ================= */
+
+/* Default transition for interactive elements */
+button,
+input,
+select,
+textarea,
+a,
+.card,
+[class*="card"] {
+  transition:
+    background var(--transition-medium),
+    color var(--transition-medium),
+    border var(--transition-medium),
+    box-shadow var(--transition-medium),
+    transform var(--transition-medium);
+}
+
+/* Hover lift pattern (used everywhere subtly) */
+.card:hover,
+[class*="card"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ================= FADE / SLIDE ANIMATIONS ================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Utility animation classes (opt-in) */
+.animate-fade {
+  animation: fadeIn 0.4s var(--ease-smooth) both;
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.5s var(--ease-smooth) both;
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+::selection {
+  background: rgba(125, 211, 252, 0.35);
+  color: #fff;
+}
+
+.swal-popup {
+  border: 2px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-hover);
+  backdrop-filter: blur(12px);
+}
+
+.swal-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.swal-text {
+  font-size: 0.95rem;
+  color: var(--neutral-muted);
+}
+
+.swal-confirm {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  padding: 0.6rem 1.2rem !important;
+}
