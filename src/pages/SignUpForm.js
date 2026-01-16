@@ -1,10 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { registerUser } from "../services/authService";
 import { themedSwal } from "../utils/SweetAlert";
 
 const SignupForm = ({ switchMode }) => {
-  const navigate = useNavigate();
 
   const [form, setForm] = useState({
     username: "",
