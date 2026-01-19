@@ -1,7 +1,7 @@
 .admin-documents {
   display: flex;
   flex-direction: column;
-
+  height: 100%;
   animation: fadeInUp 0.5s var(--ease-smooth) both;
 }
 
@@ -11,6 +11,7 @@
   display: flex;
   gap: 12px;
   margin-bottom: 16px;
+  flex-shrink: 0; 
 }
 
 .documents-filters select,
@@ -36,14 +37,14 @@
 /* ================= TABLE ================= */
 
 .documents-table-card {
+  flex: 1;                /* 👈 this is the scrollable area */
+  overflow-y: auto;       /* 👈 scroll only here */
+  border-radius: 14px;
   background: linear-gradient(
     160deg,
     rgba(255, 255, 255, 0.06),
     rgba(255, 255, 255, 0.03)
   );
-  border-radius: 14px;
-  overflow: hidden;
-  backdrop-filter: blur(6px);
 }
 
 .documents-table-card table {
@@ -110,7 +111,7 @@
   gap: 16px;
   align-items: center;
   justify-content: center;
-
+  flex-shrink: 0; 
   animation: fadeIn 0.35s var(--ease-smooth) both;
 }
 

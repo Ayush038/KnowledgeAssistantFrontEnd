@@ -169,6 +169,12 @@
   animation: fadeInUp 0.45s var(--ease-smooth) both;
 }
 
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .admin-modal-header h2 {
   font-size: 50px;
   font-weight: 600;
@@ -193,7 +199,9 @@
 
 .admin-modal-body {
   flex: 1;
-  overflow-y: auto;
+  overflow: hidden;  /* 👈 let inner card handle scroll */
+  display: flex;
+  flex-direction: column;
 }
 .admin-modal option {
   background-color: #1f2933;   /* dark slate */
@@ -230,7 +238,14 @@
   overflow-y: auto;
   padding: 16px;
 }
-
+.admin-sessions {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.sessions-filters {
+  flex-shrink: 0;
+}
 .message {
   margin-bottom: 16px;
   animation: fadeIn 0.25s ease both;

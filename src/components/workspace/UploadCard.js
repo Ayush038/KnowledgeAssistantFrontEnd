@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { uploadDocument } from "../../services/documentService";
 import { themedSwal } from "../../utils/SweetAlert";
 
@@ -6,9 +6,11 @@ const UploadCard = () => {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  const fileRef = useRef(null);
 
   const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
+    const selected = e.target.files[0];
+    setFile(selected);
   };
 
   const handleUpload = async () => {
@@ -33,6 +35,7 @@ const UploadCard = () => {
       });
 
       setFile(null);
+      fileRef.current.value = ""; // allow re-upload same file
     } catch (err) {
       themedSwal.fire({
         icon: "error",
@@ -46,7 +49,6 @@ const UploadCard = () => {
     }
   };
 
-
   return (
     <div className="upload-card">
       <h3>Upload Documents</h3>
@@ -54,19 +56,19 @@ const UploadCard = () => {
 
       <div className="upload-box">
         <input
+          ref={fileRef}
           type="file"
           accept=".pdf,.txt"
           onChange={handleFileChange}
+          className={file ? "has-file" : ""}
         />
 
-        <button
-          onClick={handleUpload}
-          disabled={loading}
-        >
+        {file && <span className="file-name">{file.name}</span>}
+
+        <button onClick={handleUpload} disabled={loading}>
           {loading ? "Uploading..." : "Upload"}
         </button>
       </div>
-
     </div>
   );
 };
