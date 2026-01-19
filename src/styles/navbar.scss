@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  cursor: pointer;
+  cursor: default;
   height: 100%;
 }
 
@@ -35,10 +35,6 @@
   object-fit: contain;
 
   transition: transform var(--transition-medium);
-}
-
-.navbar-left:hover .app-logo {
-  transform: rotate(-2deg) scale(1.02);
 }
 
 .app-title {
@@ -255,12 +251,14 @@
 }
 
 /* ================= MOBILE ================= */
+@media(max-width:1423px){
+    .navbar-center {
+      display: none;
+    }
+}
 
 @media (max-width: 1024px) {
   /* Hide center toggle to prevent overlap */
-  .navbar-center {
-    display: none;
-  }
 
   /* Reduce title + logo size */
   .app-title {

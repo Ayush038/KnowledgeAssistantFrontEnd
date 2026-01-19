@@ -24,9 +24,7 @@ const SearchFrame = ({
       const res = await searchDocuments(query);
       setResults(res.results || []);
     } catch (err) {
-      setError(
-        err?.response?.data?.msg || "Search failed. Try again."
-      );
+      setError(err?.response?.data?.msg || "Search failed. Try again.");
     } finally {
       setLoading(false);
     }
@@ -35,12 +33,28 @@ const SearchFrame = ({
   return (
     <div className="search-frame">
       <div className="search-input-wrapper">
-        <input
-          type="text"
-          placeholder="Search across your documents..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <div className="search-input-group">
+          <input
+            type="text"
+            placeholder="Search across your documents..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+
+          {query && (
+            <span
+              className="clear-search"
+              onClick={() => {
+                setQuery("");
+                setResults([]);
+                setHasSearched(false);
+              }}
+            >
+              ✕
+            </span>
+          )}
+        </div>
+
         <button onClick={handleSearch} disabled={loading}>
           {loading ? "Searching..." : "Search"}
         </button>
@@ -48,7 +62,7 @@ const SearchFrame = ({
 
       {error && <p className="form-error">{error}</p>}
 
-      <div className="search-results">
+      <div className={`search-results ${results.length ? "has-results" : ""}`}>
         {!query.trim() && !loading && !hasSearched && (
           <div className="search-empty-state">
             <img
@@ -68,12 +82,8 @@ const SearchFrame = ({
         {results.map((item, index) => (
           <div className="search-result-card" key={index}>
             <div className="result-meta">
-              <span className="doc-name">
-                {item.document_name}
-              </span>
-              <span className="chunk-index">
-                • Chunk {item.chunk_index}
-              </span>
+              <span className="doc-name">{item.document_name}</span>
+              <span className="chunk-index">• Chunk {item.chunk_index}</span>
             </div>
             <p className="result-text">{item.text}</p>
           </div>
